@@ -1,0 +1,6 @@
+Wed Sep 17 21:38:57 2025
+ERROR: mjv_updateCamera: track body id is outside valid range
+
+Thu Sep 18 22:36:01 2025
+WARNING: Read error while reading '../mj_octopus_model/'
+

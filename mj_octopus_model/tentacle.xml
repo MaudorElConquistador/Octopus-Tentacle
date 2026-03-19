@@ -1,0 +1,236 @@
+<mujoco model="tentacle">
+	<compiler angle="degree" meshdir="assets" autolimits="true"/>
+	<option timestep="0.009"/>
+	<option cone="elliptic" impratio="100"/>
+	<option gravity="0 0 -9.81"/>
+
+	<default>
+		<geom type="mesh" xyaxes="1 0 0 0 1 0"/>
+		<joint type="ball" pos="0 0 0" damping="10" limited="true" range="0 70"/>
+		<muscle ctrllimited="true" ctrlrange="0 1" scale="800" />
+	</default>
+
+	<asset>
+		<material name="dark" rgba="90 7 0.1 1"/>
+		<mesh name="base_1" file="base.stl" scale=".2 .2 .2"/>
+		<mesh name="base_2" file="base.stl" scale=".15 .15 .15"/>
+		<mesh name="base_3" file="base.stl" scale=".12 .12 .12"/>
+		<mesh name="base_4" file="base.stl" scale=".1 .1 .1"/>
+		<mesh name="base_5" file="base.stl" scale=".07 .07 .07"/>
+	</asset>
+
+	<worldbody>
+
+		<site name="sb_l" pos=".25 0 0" size="0.02"/>
+		<site name="sb_r" pos="-.25 0 0" size="0.02"/>
+		<site name="sb_u" pos="0 .25 0" size="0.02"/>
+		<site name="sb_d" pos="0 -.25 0" size="0.02"/>
+
+
+		<body pos="0 0 0" name="octopus_base_1">
+			<camera mode="track" orthographic="false" pos="0 0 4"/>
+
+			<geom name="octopus_base" mesh="base_1" mass=".01" contype="1" conaffinity="1"/>
+			<site name="s1_l" pos="0.22 0 .09" size="0.02"/>
+			<site name="s1_r" pos="-0.22 0 .09" size="0.02"/>
+			<site name="s1_u" pos="0 0.22 .09" size="0.02"/>
+			<site name="s1_d" pos="0 -0.22 .09" size="0.02"/>
+		</body>
+
+		<body name="dof_1" pos="0 0 .28">
+			<geom name="joint_dof_1" size=".13" type="sphere" contype="0" conaffinity="0"/>
+			<joint name="dof" type="ball" pos="0 0 0"/>
+			<body pos="0 0 .1" name="octopus_base_2">
+				<geom name="octopus_base_2" mesh="base_2" mass=".005" contype="1" conaffinity="1"/>
+				<site name="s2_l" pos="0.17 0 .09" size="0.02"/>
+				<site name="s2_r" pos="-0.17 0 .09" size="0.02"/>
+				<site name="s2_u" pos="0 0.17 .09" size="0.02"/>
+				<site name="s2_d" pos="0 -0.17 .09" size="0.02"/>
+			
+				<body name="dof_2" pos="0 0 .22">
+					<geom name="joint_dof_2" size=".11" type="sphere" contype="0" conaffinity="0"/>
+					<joint name="dof_2" type="ball" pos="0 0 0"/>
+					<body pos="0 0 .09" name="octopus_base_3">
+						<geom name="octopus_base_3" mesh="base_3" mass=".002" contype="1" conaffinity="1"/>
+						<site name="s3_l" pos="0.13 0 .09" size="0.02"/>
+						<site name="s3_r" pos="-0.13 0 .09" size="0.02"/>
+						<site name="s3_u" pos="0 0.13 .09" size="0.02"/>
+						<site name="s3_d" pos="0 -0.13 .09" size="0.02"/>
+
+						<body name="dof_3" pos="0 0 .19">
+							<geom name="joint_dof_3" size=".09" type="sphere" contype="0" conaffinity="0"/>
+							<joint name="dof_3" type="ball" pos="0 0 0"/>
+							<body pos="0 0 .07" name="octopus_base_4">
+								<geom name="octopus_base_4" mesh="base_4" mass=".001" contype="1" conaffinity="1"/>
+								<site name="s4_l" pos="0.10 0 .09" size="0.02"/>
+								<site name="s4_r" pos="-0.10 0 .09" size="0.02"/>
+								<site name="s4_u" pos="0 0.10 .09" size="0.02"/>
+								<site name="s4_d" pos="0 -0.10 .09" size="0.02"/>
+								<body name="dof_4" pos="0 0 .15">
+									<geom name="joint_dof_4" size=".07" type="sphere" contype="0" conaffinity="0"/>
+									<joint name="dof_4" type="ball" pos="0 0 0"/>
+									<body pos="0 0 .04" name="octopus_base_5">
+										<geom name="octopus_base_5" mesh="base_5" mass=".0009" contype="1" conaffinity="1"/>
+										<site name="s5_l" pos="0.10 0 .02" size="0.02"/>
+										<site name="s5_r" pos="-0.10 0 .02" size="0.02"/>
+										<site name="s5_u" pos="0 0.10 .02" size="0.02"/>
+										<site name="s5_d" pos="0 -0.10 .02" size="0.02"/>
+									</body>
+								</body>
+							</body>
+						</body>
+					</body>
+				</body>
+			</body>
+		</body>
+
+
+
+		<!--
+
+		<body pos="0 3 0" name="octopus_base_4">
+			<geom name="octopus_base_4" mesh="base_4" mass=".1"/>
+			<joint type="ball" pos="0 0 .09"/>
+			<site name="s7" pos="0.12 0 .09" size="0.02"/>
+			<site name="s8" pos="-0.12 0 .09" size="0.02"/>
+		</body>
+-->
+	</worldbody>
+
+	<tendon>
+		<!--base -->
+		<spatial name="base_l" width="0.003">
+			<site site="sb_l"/>
+			<site site="s1_l"/>
+		</spatial>
+		
+		<spatial name="base_r" width="0.003">
+			<site site="sb_r"/>
+			<site site="s1_r"/>
+		</spatial>
+
+		<spatial name="base_u" width="0.003">
+			<site site="sb_u"/>
+			<site site="s1_u"/>
+		</spatial>
+		
+		<spatial name="base_d" width="0.003">
+			<site site="sb_d"/>
+			<site site="s1_d"/>
+		</spatial>
+
+		<!-- base 1-->
+		<spatial name="base1_l" width="0.003">
+			<site site="s1_l"/>
+			<site site="s2_l"/>
+		</spatial>
+		
+		<spatial name="base1_r" width="0.003">
+			<site site="s1_r"/>
+			<site site="s2_r"/>
+		</spatial>
+
+		<spatial name="base1_u" width="0.003">
+			<site site="s1_u"/>
+			<site site="s2_u"/>
+		</spatial>
+		
+		<spatial name="base1_d" width="0.003">
+			<site site="s1_d"/>
+			<site site="s2_d"/>
+		</spatial>
+
+		<!-- base 2-->
+		<spatial name="base2_l" width="0.003">
+			<site site="s2_l"/>
+			<site site="s3_l"/>
+		</spatial>
+		
+		<spatial name="base2_r" width="0.003">
+			<site site="s2_r"/>
+			<site site="s3_r"/>
+		</spatial>
+
+		<spatial name="base2_u" width="0.003">
+			<site site="s2_u"/>
+			<site site="s3_u"/>
+		</spatial>
+		
+		<spatial name="base2_d" width="0.003">
+			<site site="s2_d"/>
+			<site site="s3_d"/>
+		</spatial>
+
+		<!-- base 3-->
+		<spatial name="base3_l" width="0.003">
+			<site site="s3_l"/>
+			<site site="s4_l"/>
+		</spatial>
+		
+		<spatial name="base3_r" width="0.003">
+			<site site="s3_r"/>
+			<site site="s4_r"/>
+		</spatial>
+
+		<spatial name="base3_u" width="0.003">
+			<site site="s3_u"/>
+			<site site="s4_u"/>
+		</spatial>
+		
+		<spatial name="base3_d" width="0.003">
+			<site site="s3_d"/>
+			<site site="s4_d"/>
+		</spatial>
+
+		<!-- base 4-->
+		<spatial name="base4_l" width="0.003">
+			<site site="s4_l"/>
+			<site site="s5_l"/>
+		</spatial>
+		
+		<spatial name="base4_r" width="0.003">
+			<site site="s4_r"/>
+			<site site="s5_r"/>
+		</spatial>
+
+		<spatial name="base4_u" width="0.003">
+			<site site="s4_u"/>
+			<site site="s5_u"/>
+		</spatial>
+		
+		<spatial name="base4_d" width="0.003">
+			<site site="s4_d"/>
+			<site site="s5_d"/>
+		</spatial>
+	</tendon>
+
+	<actuator>
+		<!--
+		<muscle name="base_l_actuator" tendon="base_l"/>
+		<muscle name="base_r_actuator" tendon="base_r"/>
+		<muscle name="base_u_actuator" tendon="base_u"/> 
+		<muscle name="base_d_actuator" tendon="base_d"/> 
+		-->
+
+		<muscle name="base1_l_actuator" tendon="base1_l"/>
+		<muscle name="base1_r_actuator" tendon="base1_r"/>
+		<muscle name="base1_u_actuator" tendon="base1_u"/> 
+		<muscle name="base1_d_actuator" tendon="base1_d"/> 
+
+		<muscle name="base2_l_actuator" tendon="base2_l"/>
+		<muscle name="base2_r_actuator" tendon="base2_r"/>
+		<muscle name="base2_u_actuator" tendon="base2_u"/> 
+		<muscle name="base2_d_actuator" tendon="base2_d"/> 
+
+		<muscle name="base3_l_actuator" tendon="base3_l"/>
+		<muscle name="base3_r_actuator" tendon="base3_r"/>
+		<muscle name="base3_u_actuator" tendon="base3_u"/> 
+		<muscle name="base3_d_actuator" tendon="base3_d"/> 
+		
+		<muscle name="base4_l_actuator" tendon="base4_l"/>
+		<muscle name="base4_r_actuator" tendon="base4_r"/>
+		<muscle name="base4_u_actuator" tendon="base4_u"/> 
+		<muscle name="base4_d_actuator" tendon="base4_d"/> 
+
+	</actuator>
+</mujoco>
